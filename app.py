@@ -568,7 +568,7 @@ with tab_assistant:
         st.write(answer_text(question, lang))
         st.caption(t["disclaimer"])
 
- with st.expander(t["voice"]):
+        with st.expander(t["voice"]):
     st.write(t["voice_help"])
     live_audio = st.audio_input(t["audio"])
     uploaded_audio = st.file_uploader(
