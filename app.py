@@ -578,8 +578,8 @@ with tab_assistant:
     )
         audio_file = live_audio or uploaded_audio
         if st.button(t["transcribe"]):
-        st.markdown(f"### {t['voice_status']}")
-        st.write(voice_answer(audio_file, lang))
+            st.markdown(f"### {t['voice_status']}")
+            st.write(voice_answer(audio_file, lang))
 
 with st.expander(t["photo"]):
     st.write(t["photo_help"])
