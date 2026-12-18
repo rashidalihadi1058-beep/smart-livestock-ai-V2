@@ -607,9 +607,13 @@ with st.expander(t["photo"]):
     if st.button(t["photo_button"]):
         if photo_file is None:
             st.warning("Please upload an animal picture.")
-        else:
-            st.markdown(f"### {t['photo_status']}")
-            st.write(photo_answer(photo_file, lang))
+       else:
+            try:
+                result = photo_answer(photo_file, lang)
+                st.markdown(f"### {t['photo_status']}")
+                st.write(result)
+            except Exception:
+                st.warning("Image review model is currently unavailable on this account. Please describe the issue in text or voice.")
     st.caption(t["photo_disclaimer"])
     with st.expander(t.get("voice", "Voice Question")):
         recorded_audio = st.audio_input(t.get("voice_input", "Record your question"), key="voice_recorder")
