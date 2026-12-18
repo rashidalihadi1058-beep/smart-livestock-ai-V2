@@ -403,5 +403,5 @@ with gr.Blocks(title="Smart Livestock AI",theme=gr.themes.Soft(primary_hue="gree
                                 gr.Markdown(t["lead"] if role=="lead" else t["member"])
         gr.Markdown(f"<div style='text-align:center;opacity:.72;padding:12px'>{t['footer']}</div>")
 
-if __name__=="__main__":
-    demo.launch(server_name="0.0.0.0",server_port=int(os.getenv("PORT","7860")))
+#if __name__=="__main__":
+    #demo.launch(server_name="0.0.0.0",server_port=int(os.getenv("PORT","7860")))
