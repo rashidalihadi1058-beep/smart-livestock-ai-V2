@@ -607,7 +607,8 @@ with st.expander(t["photo"]):
     if st.button(t["photo_button"]):
         if photo_file is None:
             st.warning("Please upload an animal picture.")
-      try:
+        else:
+            try:
                 result = photo_answer(photo_file, lang)
                 if "model_not_found" in result or "404" in result:
                     st.warning(t["photo_missing"])
@@ -616,7 +617,6 @@ with st.expander(t["photo"]):
                     st.write(result)
             except Exception:
                 st.warning(t["photo_missing"])
-    st.caption(t["photo_disclaimer"])
     with st.expander(t.get("voice", "Voice Question")):
         recorded_audio = st.audio_input(t.get("voice_input", "Record your question"), key="voice_recorder")
         uploaded_audio = st.file_uploader(
