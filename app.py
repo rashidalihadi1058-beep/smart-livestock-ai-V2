@@ -568,20 +568,32 @@ with tab_assistant:
         st.write(answer_text(question, lang))
     st.caption(t["disclaimer"])
 
-    with st.expander(t["voice"]):
-        st.write(t["voice_help"])
-        audio_file = st.file_uploader(t["audio"], type=["mp3", "wav", "m4a", "ogg", "webm"])
-        if st.button(t["transcribe"]):
-            st.markdown(f"### {t['voice_status']}")
-            st.write(voice_answer(audio_file, lang))
+  with st.expander(t["voice"]):
+    st.write(t["voice_help"])
+    live_audio = st.audio_input(t["audio"])
+    uploaded_audio = st.file_uploader(
+        "Or upload audio file",
+        type=["mp3", "wav", "m4a", "ogg"],
+        key="voice_uploader",
+    )
+    audio_file = live_audio or uploaded_audio
+    if st.button(t["transcribe"]):
+        st.markdown(f"### {t['voice_status']}")
+        st.write(voice_answer(audio_file, lang))
 
-    with st.expander(t["photo"]):
-        st.write(t["photo_help"])
-        photo_file = st.file_uploader(t["photo_input"], type=["jpg", "jpeg", "png", "webp"])
-        if st.button(t["photo_button"]):
-            st.markdown(f"### {t['photo_status']}")
-            st.write(photo_answer(photo_file, lang))
-        st.caption(t["photo_disclaimer"])
+with st.expander(t["photo"]):
+    st.write(t["photo_help"])
+    live_photo = st.camera_input(t["photo_input"])
+    uploaded_photo = st.file_uploader(
+        "Or upload photo file",
+        type=["jpg", "jpeg", "png"],
+        key="photo_uploader",
+    )
+    photo_file = live_photo or uploaded_photo
+    if st.button(t["photo_button"]):
+        st.markdown(f"### {t['photo_status']}")
+        st.write(photo_answer(photo_file, lang))
+    st.caption(t["photo_disclaimer"])
 
 with tab_quiz:
     st.markdown(f"## {t['quiz_title']}\n\n{t['quiz_help']}")
