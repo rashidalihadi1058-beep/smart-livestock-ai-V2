@@ -498,9 +498,9 @@ def photo_answer(uploaded_file, lang):
                 },
             ],
         )
-            return (r.choices[0].message.content or t["photo_missing"]) + "\n\n" + t["photo_disclaimer"]
-        except Exception:
-            return t["photo_missing"]
+         return (r.choices[0].message.content or t["photo_missing"]) + "\n\n" + t["photo_disclaimer"]
+    except Exception:
+        return t["photo_missing"]
 def score_quiz(answers, lang):
     t = T[lang]
     qs = QUIZ[lang]
