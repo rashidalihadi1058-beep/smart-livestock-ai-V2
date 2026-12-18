@@ -604,7 +604,7 @@ with st.expander(t["photo"]):
         key="photo_uploader",
     )
     photo_file = live_photo or uploaded_photo
-   if st.button(t["photo_button"]):
+    if st.button(t["photo_button"]):
         if photo_file is None:
             st.warning("Please upload an animal picture.")
         else:
