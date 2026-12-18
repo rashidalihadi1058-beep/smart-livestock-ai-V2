@@ -607,7 +607,7 @@ with st.expander(t["photo"]):
     if st.button(t["photo_button"]):
         if photo_file is None:
             st.warning("Please upload an animal picture.")
-       else:
+        else:
             try:
                 result = photo_answer(photo_file, lang)
                 st.markdown(f"### {t['photo_status']}")
