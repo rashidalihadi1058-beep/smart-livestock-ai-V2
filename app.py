@@ -424,6 +424,10 @@ def answer_text(question, lang):
         "breathing difficulty, inability to stand, suspected poisoning or sudden death, advise prompt veterinary care. "
         + instruction
     )
+        system += (
+        " Always reply in the exact same language and script as the user's input "
+        "(Urdu script for Urdu, Roman Urdu for Roman Urdu, English for English)."
+    )
     try:
         r = c.chat.completions.create(
             model=TEXT_MODEL,
@@ -480,7 +484,10 @@ def photo_answer(uploaded_file, lang):
             messages=[
                 {
                     "role": "system",
-                    "content": "Give cautious educational observations from livestock photos. Do not diagnose. Mention uncertainty and recommend a qualified veterinarian. " + instruction,
+                    "content": (
+                          "Give cautious educational observations from livestock photos only. "
+                          "Do not diagnose or prescribe medicine. " + instruction
+                      ),
                 },
                 {
                     "role": "user",
