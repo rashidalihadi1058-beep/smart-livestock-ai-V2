@@ -424,9 +424,9 @@ def answer_text(question, lang):
         "breathing difficulty, inability to stand, suspected poisoning or sudden death, advise prompt veterinary care. "
         + instruction
     )
-        system += (
-           " Always reply in the exact same language and script as the user's input "
-           "(Urdu script for Urdu, Roman Urdu for Roman Urdu, English for English)."
+    system += (
+        " Always reply in the exact same language and script as the user's input "
+        "(Urdu script for Urdu, Roman Urdu for Roman Urdu, English for English)."
     )
     try:
         r = c.chat.completions.create(
