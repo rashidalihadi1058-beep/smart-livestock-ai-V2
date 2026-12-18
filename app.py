@@ -562,7 +562,7 @@ with tab_tips:
 with tab_assistant:
     st.markdown(f"## {t['ask_title']}\n\n{t['ask_help']}")
 
-   question = st.text_area(t["question"], placeholder=t["placeholder"], height=120)
+    question = st.text_area(t["question"], placeholder=t["placeholder"], height=120)
    if st.button(t["ask"], type="primary"):
   st.markdown(f"### {t['answer']}")
   st.write(answer_text(question, lang))
