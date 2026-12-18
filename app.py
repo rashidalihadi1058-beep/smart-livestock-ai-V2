@@ -326,43 +326,50 @@ def get_groq_api_key() -> str:
     return (os.getenv("GROQ_API_KEY") or "").strip()
 
 st.markdown(
-    """
-    <style>
-    .stApp {
-        background-color: #0b1d16;
-        color: #eef5f0;
-    }
-    .stButton > button, .stDownloadButton > button {
-        background-color: #d49b27;
-        color: #0b1d16;
-        border: none;
-        border-radius: 10px;
-        font-weight: 600;
-    }
-    .stButton > button:hover, .stDownloadButton > button:hover {
-        background-color: #e5b244;
-        color: #0b1d16;
-    }
-    [data-testid="stExpander"], .stTextInput > div > div, .stTextArea > div > div {
-        background-color: #132c22;
-        border-color: rgba(212, 155, 39, 0.35);
-        border-radius: 12px;
-    }
-    .sl-panel {
-        border: 1px solid rgba(212, 155, 39, 0.35);
-        border-radius: 18px;
-        padding: 16px;
-        background-color: #132c22;
-        margin-bottom: 12px;
-    }
-    .sl-footer {
-        text-align: center;
-        opacity: .72;
-        padding: 16px 0 6px 0;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
+"""
+<style>
+.stApp {
+    background: linear-gradient(180deg, #0B1914 0%, #10241D 100%);
+    color: #FFFFFF;
+}
+h1, h2, h3, h4, p, label, span, .stMarkdown, .stCaption {
+    color: #FFFFFF !important;
+}
+div[data-testid="stMetricValue"], div[data-testid="stMetricLabel"] {
+    color: #FFFFFF !important;
+}
+.stButton > button, .stDownloadButton > button {
+    background-color: #16A34A !important;
+    color: #FFFFFF !important;
+    border: 1px solid #4ADE80 !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+}
+.stButton > button:hover, .stDownloadButton > button:hover {
+    background-color: #22C55E !important;
+    color: #FFFFFF !important;
+}
+[data-testid="stExpander"], .stTextInput > div > div, .stTextArea > div > div {
+    background-color: #132c22;
+    border-color: rgba(212, 155, 39, 0.35);
+    border-radius: 12px;
+}
+.sl-panel {
+    border: 1px solid rgba(212, 155, 39, 0.35);
+    border-radius: 18px;
+    padding: 16px;
+    background-color: #132c22;
+    margin-bottom: 12px;
+}
+.sl-footer {
+    text-align: center;
+    opacity: .85;
+    padding: 16px 0 6px 0;
+    color: #FFFFFF !important;
+}
+</style>
+""",
+unsafe_allow_html=True,
 )
 
 def client_or_none():
