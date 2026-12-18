@@ -360,7 +360,7 @@ st.markdown(
 )
 
 def client_or_none():
-    key = get_secret_api_key()
+key = get_groq_api_key()
     if not key or Groq is None:
         return None
     try:
