@@ -328,32 +328,38 @@ def get_groq_api_key() -> str:
 st.markdown(
     """
     <style>
-      .stApp {
-        background:
-          radial-gradient(ellipse at 8% 0%, rgba(34,197,94,.10), transparent 34%),
-          radial-gradient(ellipse at 95% 12%, rgba(16,185,129,.08), transparent 30%);
-      }
-      .sl-hero {
-        border-radius: 24px;
-        padding: 20px 24px;
-        background: linear-gradient(120deg, #064e3b 0%, #087a50 52%, #16a36a 100%);
-        color: #ffffff;
-        margin-bottom: 14px;
-        box-shadow: 0 14px 34px rgba(6,78,59,.18);
-      }
-      .sl-hero h1, .sl-hero p { color: #ffffff !important; margin: 0; }
-      .sl-panel {
-        border: 1px solid #d4eadc;
+    .stApp {
+        background-color: #0b1d16;
+        color: #eef5f0;
+    }
+    .stButton > button, .stDownloadButton > button {
+        background-color: #d49b27;
+        color: #0b1d16;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+    }
+    .stButton > button:hover, .stDownloadButton > button:hover {
+        background-color: #e5b244;
+        color: #0b1d16;
+    }
+    [data-testid="stExpander"], .stTextInput > div > div, .stTextArea > div > div {
+        background-color: #132c22;
+        border-color: rgba(212, 155, 39, 0.35);
+        border-radius: 12px;
+    }
+    .sl-panel {
+        border: 1px solid rgba(212, 155, 39, 0.35);
         border-radius: 18px;
         padding: 16px;
-        background: rgba(255,255,255,.90);
+        background-color: #132c22;
         margin-bottom: 12px;
-      }
-      .sl-footer {
+    }
+    .sl-footer {
         text-align: center;
         opacity: .72;
         padding: 16px 0 6px 0;
-      }
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -479,8 +485,8 @@ def photo_answer(uploaded_file, lang):
             ],
         )
         return (r.choices[0].message.content or t["photo_missing"]) + "\n\n" + t["photo_disclaimer"]
-    except Exception:
-        return t["photo_missing"] + "\n\n" + t["photo_disclaimer"]
+   except Exception as e:
+        return f"{t['photo_missing']}\n\n{t['photo_disclaimer']}\n\n`{type(e).__name__}: {e}`"
 
 def score_quiz(answers, lang):
     t = T[lang]
