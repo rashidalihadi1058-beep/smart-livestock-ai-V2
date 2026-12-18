@@ -425,8 +425,8 @@ def answer_text(question, lang):
         + instruction
     )
         system += (
-        " Always reply in the exact same language and script as the user's input "
-        "(Urdu script for Urdu, Roman Urdu for Roman Urdu, English for English)."
+           " Always reply in the exact same language and script as the user's input "
+           "(Urdu script for Urdu, Roman Urdu for Roman Urdu, English for English)."
     )
     try:
         r = c.chat.completions.create(
