@@ -608,12 +608,15 @@ with st.expander(t["photo"]):
         if photo_file is None:
             st.warning("Please upload an animal picture.")
         else:
-            try:
+          try:
                 result = photo_answer(photo_file, lang)
-                st.markdown(f"### {t['photo_status']}")
-                st.write(result)
+                if "model_not_found" in result or "404" in result:
+                    st.warning(t["photo_missing"])
+                else:
+                    st.markdown(f"### {t['photo_status']}")
+                    st.write(result)
             except Exception:
-                st.warning("Image review model is currently unavailable on this account. Please describe the issue in text or voice.")
+                st.warning(t["photo_missing"])
     st.caption(t["photo_disclaimer"])
     with st.expander(t.get("voice", "Voice Question")):
         recorded_audio = st.audio_input(t.get("voice_input", "Record your question"), key="voice_recorder")
