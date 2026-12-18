@@ -299,22 +299,31 @@ TEAM = [
 
 st.set_page_config(page_title="Smart Livestock AI", page_icon="🐄", layout="wide")
 
-def get_secret_api_key():
+import os
+import streamlit as st
+
+def get_groq_api_key() -> str:
+    # 1. Direct top-level secret
     try:
-        val = st.secrets.get("GROQ_API_KEY", "")
-        if val:
-            return str(val).strip()
+        if "GROQ_API_KEY" in st.secrets:
+            val = str(st.secrets["GROQ_API_KEY"]).strip()
+            if val:
+                return val
     except Exception:
         pass
-    env_key = os.getenv("GROQ_API_KEY", "").strip()
-    if env_key:
-        return env_key
-    if sys.stdin.isatty() and not os.getenv("SPACE_ID"):
-        try:
-            return getpass.getpass("GROQ_API_KEY (input hidden): ").strip()
-        except (EOFError, KeyboardInterrupt):
-            return ""
-    return ""
+
+    # 2. Fallback if placed under a section like [groq] or [api_keys]
+    try:
+        for section in ("groq", "api", "keys", "secrets"):
+            if section in st.secrets and isinstance(st.secrets[section], dict):
+                val = str(st.secrets[section].get("GROQ_API_KEY", "")).strip()
+                if val:
+                    return val
+    except Exception:
+        pass
+
+    # 3. Environment variable fallback
+    return (os.getenv("GROQ_API_KEY") or "").strip()
 
 st.markdown(
     """
