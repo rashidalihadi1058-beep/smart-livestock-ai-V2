@@ -643,3 +643,28 @@ with tab_team:
                 st.markdown(f"<div class='sl-panel'><h3>{name}</h3><p>{t['lead'] if role == 'lead' else t['member']}</p></div>", unsafe_allow_html=True)
 
 st.markdown(f"<div class='sl-footer'>{t['footer']}</div>", unsafe_allow_html=True)
+st.markdown(
+    """
+    <style>
+    [data-testid="stFileUploader"] button,
+    [data-testid="stFileUploaderDropzone"] button,
+    [data-testid="stFileUploader"] [data-testid="baseButton-secondary"] {
+        background-color: #1f7a4c !important;
+        color: #ffffff !important;
+        border: 1px solid #2ea063 !important;
+    }
+    [data-testid="stFileUploader"] button:hover,
+    [data-testid="stFileUploaderDropzone"] button:hover,
+    [data-testid="stFileUploader"] [data-testid="baseButton-secondary"]:hover {
+        background-color: #27965d !important;
+        color: #ffffff !important;
+    }
+    div[data-testid="stButton"] > button[kind="secondary"] {
+        background-color: #1f7a4c !important;
+        color: #ffffff !important;
+        border: 1px solid #2ea063 !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
