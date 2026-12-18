@@ -608,7 +608,7 @@ with st.expander(t["photo"]):
         if photo_file is None:
             st.warning("Please upload an animal picture.")
         else:
-          try:
+         try:
                 result = photo_answer(photo_file, lang)
                 if "model_not_found" in result or "404" in result:
                     st.warning(t["photo_missing"])
