@@ -576,8 +576,8 @@ with tab_assistant:
         type=["mp3", "wav", "m4a", "ogg"],
         key="voice_uploader",
     )
-    audio_file = live_audio or uploaded_audio
-    if st.button(t["transcribe"]):
+        audio_file = live_audio or uploaded_audio
+        if st.button(t["transcribe"]):
         st.markdown(f"### {t['voice_status']}")
         st.write(voice_answer(audio_file, lang))
 
