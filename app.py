@@ -1,7 +1,4 @@
-"""Smart Livestock AI — multilingual Streamlit app.
-Run: pip install -r requirements.txt && streamlit run app.py
-Optional: set GROQ_API_KEY, GROQ_MODEL, GROQ_VISION_MODEL.
-"""
+"""Smart Livestock AI — multilingual Streamlit app (Secrets-only API key)."""
 from pathlib import Path
 import os
 import base64
@@ -21,26 +18,13 @@ LOGO = BASE / "assets" / "logo.png"
 VIDEO_DIR = BASE / "assets" / "videos"
 VIDEO_DIR.mkdir(parents=True, exist_ok=True)
 
-ENV_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
-if not ENV_API_KEY and sys.stdin.isatty() and not os.getenv("SPACE_ID"):
-    try:
-        ENV_API_KEY = getpass.getpass("GROQ_API_KEY (input hidden): ").strip()
-    except (EOFError, KeyboardInterrupt):
-        ENV_API_KEY = ""
-
 TEXT_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 VISION_MODEL = os.getenv("GROQ_VISION_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct")
 
 T = {
     "English": {
-        "api_key_label": "Groq API Key",
-        "api_key_help": "Paste your Groq API key here. It is kept only for this browser session; use a hosting secret for deployment.",
-        "api_key_save": "Save API Key",
-        "api_key_saved": "API key saved for this session. AI features are ready to use.",
-        "api_key_empty": "Please enter a valid-looking API key first.",
         "title": "Smart Livestock AI",
         "tag": "Smarter care. Healthier livestock. Better farming.",
-        "language": "Language",
         "home": "Home",
         "tips": "Tips & Videos",
         "assistant": "AI Assistant",
@@ -82,11 +66,11 @@ T = {
         "placeholder": "Example: What should I do if a goat stops eating?",
         "ask": "Get AI Guidance",
         "answer": "AI guidance",
-        "api_missing": "AI service is not configured. Add GROQ_API_KEY to enable AI answers. The rest of the app remains available.",
+        "api_missing": "AI service is temporarily unavailable. Please configure GROQ_API_KEY in hosting Secrets.",
         "api_error": "The AI service could not complete the request. Try again later or contact a qualified veterinarian.",
         "disclaimer": "Educational guidance only—not a diagnosis or treatment plan. A qualified veterinarian should assess illness and decide treatment.",
         "voice": "Voice input",
-        "voice_help": "Record a question with your microphone or upload audio. Transcription requires a configured Groq API key.",
+        "voice_help": "Record a question with your microphone or upload audio.",
         "audio": "Record or upload audio",
         "transcribe": "Transcribe and answer",
         "voice_status": "Voice guidance",
@@ -102,7 +86,6 @@ T = {
         "quiz_help": "Choose one answer for each question, then submit your quiz.",
         "submit": "Submit Quiz",
         "score": "Your score",
-        "correct": "Correct answer",
         "feedback": [
             "Keep learning—review the tips and try again.",
             "Good effort! Keep building your livestock-care knowledge.",
@@ -120,14 +103,8 @@ T = {
         "no_photo": "Please upload or capture a photo first.",
     },
     "اردو": {
-        "api_key_label": "Groq API Key",
-        "api_key_help": "اپنی Groq API key یہاں درج کریں۔ یہ صرف اس سیشن کے لیے استعمال ہوگی؛ مستقل تعیناتی کے لیے hosting secret استعمال کریں۔",
-        "api_key_save": "API Key محفوظ کریں",
-        "api_key_saved": "API Key اس سیشن کے لیے محفوظ ہوگئی۔ اب AI سہولیات استعمال کی جا سکتی ہیں۔",
-        "api_key_empty": "براہِ کرم پہلے درست API Key درج کریں۔",
         "title": "اسمارٹ لائیوسٹاک اے آئی",
         "tag": "بہتر دیکھ بھال، صحت مند مویشی، بہتر فارمنگ",
-        "language": "زبان",
         "home": "صفحۂ اول",
         "tips": "احتیاطی تدابیر اور ویڈیوز",
         "assistant": "مصنوعی ذہانت معاون",
@@ -169,11 +146,11 @@ T = {
         "placeholder": "مثال: اگر بکری کھانا چھوڑ دے تو کیا کرنا چاہیے؟",
         "ask": "اے آئی سے رہنمائی حاصل کریں",
         "answer": "اے آئی کی رہنمائی",
-        "api_missing": "اے آئی سروس فعال نہیں ہے۔ جوابات کے لیے GROQ_API_KEY شامل کریں۔ ایپ کے باقی حصے دستیاب رہیں گے۔",
+        "api_missing": "اے آئی سروس عارضی طور پر دستیاب نہیں۔ براہِ کرم Secrets میں GROQ_API_KEY شامل کریں۔",
         "api_error": "اے آئی سروس اس وقت جواب نہیں دے سکی۔ بعد میں کوشش کریں یا مستند ویٹرنری ڈاکٹر سے رابطہ کریں۔",
         "disclaimer": "یہ صرف تعلیمی رہنمائی ہے، تشخیص یا علاج کا متبادل نہیں۔ بیماری کی جانچ اور علاج کا فیصلہ مستند ویٹرنری ڈاکٹر کرے۔",
         "voice": "آواز کے ذریعے سوال",
-        "voice_help": "مائیکروفون سے سوال ریکارڈ کریں یا آڈیو فائل اپ لوڈ کریں۔ آواز کو تحریر میں بدلنے کے لیے Groq API key ضروری ہے۔",
+        "voice_help": "مائیکروفون سے سوال ریکارڈ کریں یا آڈیو فائل اپ لوڈ کریں۔",
         "audio": "آڈیو ریکارڈ یا اپ لوڈ کریں",
         "transcribe": "آواز سمجھ کر جواب دیں",
         "voice_status": "آواز سے حاصل کردہ رہنمائی",
@@ -189,7 +166,6 @@ T = {
         "quiz_help": "ہر سوال کا ایک جواب منتخب کریں، پھر کوئز جمع کروائیں۔",
         "submit": "جوابات جمع کروائیں",
         "score": "آپ کا نتیجہ",
-        "correct": "درست جواب",
         "feedback": [
             "سیکھنا جاری رکھیں، ہدایات کا دوبارہ مطالعہ کرکے کوشش کریں۔",
             "اچھی کوشش! مویشیوں کی دیکھ بھال کا علم بڑھاتے رہیں۔",
@@ -207,14 +183,8 @@ T = {
         "no_photo": "براہِ کرم پہلے تصویر اپ لوڈ کریں یا کھینچیں۔",
     },
     "Roman Urdu": {
-        "api_key_label": "Groq API Key",
-        "api_key_help": "Apni Groq API key yahan paste karein. Yeh sirf is session mein rahegi; hosting ke liye secret use karein.",
-        "api_key_save": "API Key Save Karein",
-        "api_key_saved": "API Key is session ke liye save ho gayi. AI features ab use kar sakte hain.",
-        "api_key_empty": "Pehle valid API key enter karein.",
         "title": "Smart Livestock AI",
         "tag": "Behtar dekh bhaal, sehatmand maweshī, behtar farming",
-        "language": "Zaban",
         "home": "Home",
         "tips": "Ehtiyati Tadabeer aur Videos",
         "assistant": "AI Madadgar",
@@ -256,11 +226,11 @@ T = {
         "placeholder": "Misal: Agar bakri khana chhor de to kya karna chahiye?",
         "ask": "AI se Rehnumai Hasil Karein",
         "answer": "AI ki Rehnumai",
-        "api_missing": "AI service set nahin hai. AI jawab ke liye GROQ_API_KEY add karein. App ke baqi hissay dastiyab rahenge.",
+        "api_missing": "AI service filhal dastiyab nahin. Secrets mein GROQ_API_KEY add karein.",
         "api_error": "AI service abhi jawab nahin de saki. Baad mein koshish karein ya qualified veterinary doctor se rabta karein.",
         "disclaimer": "Yeh sirf taleemi rehnumai hai, tashkhees ya ilaaj ka badal nahin. Bimari ki jaanch aur ilaaj ka faisla qualified veterinary doctor kare.",
         "voice": "Awaaz se sawal",
-        "voice_help": "Microphone se sawal record karein ya audio file upload karein. Transcription ke liye Groq API key zaroori hai.",
+        "voice_help": "Microphone se sawal record karein ya audio file upload karein.",
         "audio": "Audio record ya upload karein",
         "transcribe": "Awaaz samajh kar jawab dein",
         "voice_status": "Awaaz se hasil rehnumai",
@@ -276,7 +246,6 @@ T = {
         "quiz_help": "Har sawal ka aik jawab chunein, phir quiz submit karein.",
         "submit": "Quiz Submit Karein",
         "score": "Aap ka Score",
-        "correct": "Durust jawab",
         "feedback": [
             "Seekhna jari rakhein; tips dobara parh kar koshish karein.",
             "Achhi koshish! Maweshiyon ki dekh bhaal ka ilm barhate rahein.",
@@ -330,8 +299,22 @@ TEAM = [
 
 st.set_page_config(page_title="Smart Livestock AI", page_icon="🐄", layout="wide")
 
-if "groq_api_key" not in st.session_state:
-    st.session_state.groq_api_key = ENV_API_KEY
+def get_secret_api_key():
+    try:
+        val = st.secrets.get("GROQ_API_KEY", "")
+        if val:
+            return str(val).strip()
+    except Exception:
+        pass
+    env_key = os.getenv("GROQ_API_KEY", "").strip()
+    if env_key:
+        return env_key
+    if sys.stdin.isatty() and not os.getenv("SPACE_ID"):
+        try:
+            return getpass.getpass("GROQ_API_KEY (input hidden): ").strip()
+        except (EOFError, KeyboardInterrupt):
+            return ""
+    return ""
 
 st.markdown(
     """
@@ -357,13 +340,6 @@ st.markdown(
         background: rgba(255,255,255,.90);
         margin-bottom: 12px;
       }
-      .sl-api {
-        border: 1px solid #b9e4c8;
-        border-radius: 18px;
-        padding: 14px 16px;
-        background: linear-gradient(135deg, #effcf4, #ffffff);
-        margin-bottom: 12px;
-      }
       .sl-footer {
         text-align: center;
         opacity: .72;
@@ -374,30 +350,14 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-def active_api_key():
-    return (st.session_state.get("groq_api_key") or ENV_API_KEY or "").strip()
-
 def client_or_none():
-    key = active_api_key()
+    key = get_secret_api_key()
     if not key or Groq is None:
         return None
     try:
         return Groq(api_key=key)
     except Exception:
         return None
-
-def api_status_text(lang):
-    if active_api_key():
-        return {
-            "English": "● GROQ_API_KEY is configured.",
-            "اردو": "● GROQ_API_KEY سیٹ ہے۔",
-            "Roman Urdu": "● GROQ_API_KEY set hai.",
-        }[lang]
-    return {
-        "English": "● GROQ_API_KEY is not configured. Add it in Streamlit Secrets or paste below for this session.",
-        "اردو": "● GROQ_API_KEY موجود نہیں۔ Streamlit Secrets میں شامل کریں یا اس سیشن کے لیے نیچے درج کریں۔",
-        "Roman Urdu": "● GROQ_API_KEY mojood nahin. Streamlit Secrets mein dalein ya is session ke liye neechay paste karein.",
-    }[lang]
 
 def save_uploaded_videos(files):
     if not files:
@@ -586,16 +546,6 @@ with tab_tips:
 
 with tab_assistant:
     st.markdown(f"## {t['ask_title']}\n\n{t['ask_help']}")
-    st.markdown(f"<div class='sl-api'><strong>{api_status_text(lang)}</strong></div>", unsafe_allow_html=True)
-
-    with st.expander(t["api_key_label"], expanded=not bool(active_api_key())):
-        key_input = st.text_input(t["api_key_label"], type="password", help=t["api_key_help"])
-        if st.button(t["api_key_save"]):
-            if key_input.strip():
-                st.session_state.groq_api_key = key_input.strip()
-                st.success(t["api_key_saved"])
-            else:
-                st.warning(t["api_key_empty"])
 
     question = st.text_area(t["question"], placeholder=t["placeholder"], height=120)
     if st.button(t["ask"], type="primary"):
