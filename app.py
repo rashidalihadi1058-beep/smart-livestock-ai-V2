@@ -560,15 +560,15 @@ with tab_tips:
                 st.video(str(vpath))
 
 with tab_assistant:
-st.markdown(f"## {t['ask_title']}\n\n{t['ask_help']}")
+    st.markdown(f"## {t['ask_title']}\n\n{t['ask_help']}")
 
- question = st.text_area(t["question"], placeholder=t["placeholder"], height=120)
- if st.button(t["ask"], type="primary"):
- st.markdown(f"### {t['answer']}")
- st.write(answer_text(question, lang))
- st.caption(t["disclaimer"])
+   question = st.text_area(t["question"], placeholder=t["placeholder"], height=120)
+   if st.button(t["ask"], type="primary"):
+  st.markdown(f"### {t['answer']}")
+  st.write(answer_text(question, lang))
+  st.caption(t["disclaimer"])
 
-  with st.expander(t["voice"]):
+ with st.expander(t["voice"]):
     st.write(t["voice_help"])
     live_audio = st.audio_input(t["audio"])
     uploaded_audio = st.file_uploader(
