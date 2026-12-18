@@ -604,9 +604,12 @@ with st.expander(t["photo"]):
         key="photo_uploader",
     )
     photo_file = live_photo or uploaded_photo
-    if st.button(t["photo_button"]):
-        st.markdown(f"### {t['photo_status']}")
-        st.write(photo_answer(photo_file, lang))
+   if st.button(t["photo_button"]):
+        if photo_file is None:
+            st.warning("Please upload an animal picture.")
+        else:
+            st.markdown(f"### {t['photo_status']}")
+            st.write(photo_answer(photo_file, lang))
     st.caption(t["photo_disclaimer"])
     with st.expander(t.get("voice", "Voice Question")):
         recorded_audio = st.audio_input(t.get("voice_input", "Record your question"), key="voice_recorder")
