@@ -1,0 +1,1 @@
+gradio>=5.0,<6.0\ngroq>=0.11.0\nPillow>=10.0.0\n
