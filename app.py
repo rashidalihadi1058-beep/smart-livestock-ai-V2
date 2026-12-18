@@ -608,7 +608,20 @@ with st.expander(t["photo"]):
         st.markdown(f"### {t['photo_status']}")
         st.write(photo_answer(photo_file, lang))
     st.caption(t["photo_disclaimer"])
-
+    with st.expander(t.get("voice", "Voice Question")):
+        recorded_audio = st.audio_input(t.get("voice_input", "Record your question"), key="voice_recorder")
+        uploaded_audio = st.file_uploader(
+            t.get("voice_upload", "Or upload audio file"),
+            type=["wav", "mp3", "m4a", "ogg", "webm"],
+            key="voice_uploader",
+        )
+        audio_file = recorded_audio or uploaded_audio
+        if st.button(t.get("voice_button", "Ask with Voice"), key="voice_submit"):
+            if audio_file is None:
+                st.warning(t.get("no_audio", "Please record or upload audio first."))
+            else:
+                st.markdown(f"### {t.get('voice_status', 'Voice Guidance')}")
+                st.write(voice_answer(audio_file, lang))
 with tab_quiz:
     st.markdown(f"## {t['quiz_title']}\n\n{t['quiz_help']}")
     quiz_answers = []
