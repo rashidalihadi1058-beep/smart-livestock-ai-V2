@@ -569,9 +569,9 @@ with tab_assistant:
         st.caption(t["disclaimer"])
 
         with st.expander(t["voice"]):
-    st.write(t["voice_help"])
-        live_audio = st.audio_input(t["audio"])
-        uploaded_audio = st.file_uploader(
+            st.write(t["voice_help"])
+            live_audio = st.audio_input(t["audio"])
+            uploaded_audio = st.file_uploader(
         "Or upload audio file",
         type=["mp3", "wav", "m4a", "ogg"],
         key="voice_uploader",
