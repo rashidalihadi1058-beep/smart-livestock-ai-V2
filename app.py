@@ -676,3 +676,7 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+from animal_profile import render_animal_profiles
+
+st.divider()
+render_animal_profiles()
