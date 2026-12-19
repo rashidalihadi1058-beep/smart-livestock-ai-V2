@@ -28,6 +28,12 @@ TEXTS = {
         "saved": "Saved profile for {tag_id}.",
         "saved_heading": "Saved Animals",
         "empty": "No animal profiles saved yet.",
+        "download": "Download CSV",
+        "delete_select": "Select profile to delete",
+        "delete_btn": "Delete Selected Profile",
+        "deleted": "Deleted profile for {tag_id}.",
+        "clear_all_btn": "Delete All Profiles",
+        "cleared": "All animal profiles have been deleted.",
     },
     "ur": {
         "lang_label": "زبان",
@@ -51,6 +57,12 @@ TEXTS = {
         "saved": "{tag_id} کی پروفائل محفوظ ہو گئی۔",
         "saved_heading": "محفوظ شدہ جانور",
         "empty": "ابھی تک کوئی پروفائل محفوظ نہیں ہوئی۔",
+        "download": "CSV ڈاؤن لوڈ کریں",
+        "delete_select": "ڈیلیٹ کرنے کے لیے پروفائل چنیں",
+        "delete_btn": "منتخب پروفائل ڈیلیٹ کریں",
+        "deleted": "{tag_id} کی پروفائل ڈیلیٹ ہو گئی۔",
+        "clear_all_btn": "تمام پروفائلز ڈیلیٹ کریں",
+        "cleared": "تمام پروفائلز ڈیلیٹ کر دی گئی ہیں۔",
     },
     "roman": {
         "lang_label": "Zaban",
@@ -74,6 +86,12 @@ TEXTS = {
         "saved": "{tag_id} ki profile mehfooz ho gayi.",
         "saved_heading": "Mehfooz Shuda Janwar",
         "empty": "Abhi tak koi profile mehfooz nahi hui.",
+        "download": "CSV Download Karein",
+        "delete_select": "Delete karne ke liye profile chunein",
+        "delete_btn": "Muntakhab Profile Delete Karein",
+        "deleted": "{tag_id} ki profile delete ho gayi.",
+        "clear_all_btn": "Tamam Profiles Delete Karein",
+        "cleared": "Tamam profiles delete kar di gayi hain.",
     },
 }
 
@@ -122,6 +140,13 @@ def _save_animal(row: dict[str, str]) -> None:
         if not file_exists:
             writer.writeheader()
         writer.writerow(row)
+
+
+def _write_animals(rows: list[dict[str, str]]) -> None:
+    with DATA_FILE.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=FIELDNAMES)
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 def render_animal_profiles() -> None:
@@ -178,5 +203,35 @@ def render_animal_profiles() -> None:
     if animals:
         st.markdown(f"### {t['saved_heading']}")
         st.dataframe(animals, use_container_width=True)
+
+        csv_bytes = DATA_FILE.read_bytes() if DATA_FILE.exists() else b""
+        st.download_button(
+            label=t["download"],
+            data=csv_bytes,
+            file_name="animals.csv",
+            mime="text/csv",
+            key="download_animals_csv",
+        )
+
+        delete_options = [
+            f"{i + 1}: {row.get('tag_id', '')} ({row.get('animal_type', '')})"
+            for i, row in enumerate(animals)
+        ]
+        selected_item = st.selectbox(t["delete_select"], delete_options, key="delete_animal_select")
+
+        col_del, col_clear = st.columns(2)
+        with col_del:
+            if st.button(t["delete_btn"], key="delete_animal_btn"):
+                selected_index = delete_options.index(selected_item)
+                deleted_tag = animals[selected_index].get("tag_id", "")
+                remaining = [row for i, row in enumerate(animals) if i != selected_index]
+                _write_animals(remaining)
+                st.success(t["deleted"].format(tag_id=deleted_tag))
+                st.rerun()
+        with col_clear:
+            if st.button(t["clear_all_btn"], key="clear_all_animals_btn"):
+                _write_animals([])
+                st.success(t["cleared"])
+                st.rerun()
     else:
         st.info(t["empty"])
