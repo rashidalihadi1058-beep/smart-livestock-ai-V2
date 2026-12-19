@@ -701,6 +701,25 @@ st.markdown(
 st.markdown(
     """
     <style>
+    [data-testid="stDownloadButton"] > button,
+    [data-testid="stBaseButton-secondary"],
+    .stButton > button {
+        background-color: #1f7a4c !important;
+        color: #ffffff !important;
+        border: 1px solid #2ea063 !important;
+    }
+    [data-testid="stDownloadButton"] > button *,
+    [data-testid="stBaseButton-secondary"] *,
+    .stButton > button * {
+        color: #ffffff !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+st.markdown(
+    """
+    <style>
     [data-testid="stFormSubmitButton"] > button {
         background-color: #1f7a4c !important;
         color: #ffffff !important;
