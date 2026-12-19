@@ -701,25 +701,6 @@ st.markdown(
 st.markdown(
     """
     <style>
-    [data-testid="stDownloadButton"] > button,
-    [data-testid="stBaseButton-secondary"],
-    .stButton > button {
-        background-color: #1f7a4c !important;
-        color: #ffffff !important;
-        border: 1px solid #2ea063 !important;
-    }
-    [data-testid="stDownloadButton"] > button *,
-    [data-testid="stBaseButton-secondary"] *,
-    .stButton > button * {
-        color: #ffffff !important;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-st.markdown(
-    """
-    <style>
     [data-testid="stFormSubmitButton"] > button,
     [data-testid="stDownloadButton"] > button,
     [data-testid="stBaseButton-secondary"],
@@ -739,14 +720,22 @@ st.markdown(
         background-color: #fff3cd !important;
         color: #111111 !important;
     }
-    [data-testid="stAlert"],
-    .stAlert {
+    div[data-testid="stAlert"],
+    div[data-testid="stAlert"] > div,
+    div[data-testid="stNotification"],
+    .stAlert,
+    .stAlert > div {
         background-color: #1f7a4c !important;
+        background: #1f7a4c !important;
         color: #ffffff !important;
-        border: 1px solid #2ea063 !important;
+        border-color: #2ea063 !important;
     }
-    [data-testid="stAlert"] *,
-    .stAlert * {
+    div[data-testid="stAlert"] p,
+    div[data-testid="stAlert"] span,
+    div[data-testid="stAlert"] div,
+    .stAlert p,
+    .stAlert span,
+    .stAlert div {
         color: #ffffff !important;
     }
     </style>
