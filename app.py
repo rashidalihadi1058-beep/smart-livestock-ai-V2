@@ -733,6 +733,37 @@ st.markdown(
         background-color: #fff3cd !important;
         color: #111111 !important;
     }
+    st.markdown(
+    """
+    <style>
+    [data-testid="stFormSubmitButton"] > button {
+        background-color: #1f7a4c !important;
+        color: #ffffff !important;
+        border: 1px solid #2ea063 !important;
+    }
+    [data-testid="stFormSubmitButton"] > button * {
+        color: #ffffff !important;
+    }
+    [data-testid="stForm"] [data-testid="stAlert"],
+    [data-testid="stForm"] [data-testid="stAlert"] * {
+        background-color: #fff3cd !important;
+        color: #111111 !important;
+    }
+    [data-testid="stAlert"],
+    .stAlert {
+        background-color: #1f7a4c !important;
+        color: #ffffff !important;
+        border: 1px solid #2ea063 !important;
+    }
+    [data-testid="stAlert"] *,
+    .stAlert * {
+        color: #ffffff !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+render_animal_profiles()
     </style>
     """,
     unsafe_allow_html=True,
