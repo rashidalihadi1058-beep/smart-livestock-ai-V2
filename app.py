@@ -679,4 +679,23 @@ st.markdown(
 from animal_profile import render_animal_profiles
 
 st.divider()
+st.markdown(
+    """
+    <style>
+    [data-testid="stForm"] input,
+    [data-testid="stForm"] textarea,
+    [data-testid="stForm"] [data-baseweb="select"] > div {
+        background-color: #ffffff !important;
+        color: #111111 !important;
+        -webkit-text-fill-color: #111111 !important;
+    }
+    [data-testid="stForm"] input::placeholder,
+    [data-testid="stForm"] textarea::placeholder {
+        color: #555555 !important;
+        opacity: 1 !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 render_animal_profiles()
