@@ -375,25 +375,76 @@ h1, h2, h3, h4, p, label, span, .stMarkdown, .stCaption {
 div[data-testid="stMetricValue"], div[data-testid="stMetricLabel"] {
     color: #FFFFFF !important;
 }
-.stButton > button, .stDownloadButton > button {
+
+/* All standard, form submit & download buttons */
+.stButton > button,
+.stDownloadButton > button,
+[data-testid="stFormSubmitButton"] > button,
+div[data-testid="stForm"] button {
+    background-color: #15803D !important;
+    color: #FFFFFF !important;
+    border: 1.5px solid #4ADE80 !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+}
+.stButton > button *,
+.stDownloadButton > button *,
+[data-testid="stFormSubmitButton"] > button *,
+div[data-testid="stForm"] button * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+.stButton > button:hover,
+.stDownloadButton > button:hover,
+[data-testid="stFormSubmitButton"] > button:hover,
+div[data-testid="stForm"] button:hover {
     background-color: #16A34A !important;
     color: #FFFFFF !important;
-    border: 1px solid #4ADE80 !important;
-    border-radius: 10px !important;
-    font-weight: 600 !important;
 }
-.stButton > button:hover, .stDownloadButton > button:hover {
-    background-color: #22C55E !important;
+
+/* File uploader dropzone & Browse files button */
+[data-testid="stFileUploader"] section,
+[data-testid="stFileUploaderDropzone"] {
+    background-color: #132C22 !important;
+    border: 1.5px dashed #4ADE80 !important;
+    border-radius: 12px !important;
     color: #FFFFFF !important;
 }
-[data-testid="stExpander"], .stTextInput > div > div, .stTextArea > div > div {
-    background-color: #132c22;
-    border-color: rgba(212, 155, 39, 0.35);
-    border-radius: 12px;
+[data-testid="stFileUploader"] section *,
+[data-testid="stFileUploaderDropzone"] * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+[data-testid="stFileUploader"] button,
+[data-testid="stFileUploaderDropzone"] button,
+[data-testid="stBaseButton-secondary"] {
+    background-color: #166534 !important;
+    color: #FFFFFF !important;
+    border: 1.5px solid #4ADE80 !important;
+    border-radius: 8px !important;
+    font-weight: 700 !important;
+}
+[data-testid="stFileUploader"] button *,
+[data-testid="stFileUploaderDropzone"] button *,
+[data-testid="stBaseButton-secondary"] * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* Inputs, textareas, selectboxes */
+[data-testid="stExpander"],
+.stTextInput > div > div,
+.stTextArea > div > div,
+div[data-baseweb="select"] > div {
+    background-color: #132C22 !important;
+    border-color: rgba(74, 222, 128, 0.45) !important;
+    border-radius: 12px !important;
+    color: #FFFFFF !important;
 }
 [data-testid="stTextArea"] textarea,
-[data-testid="stTextInput"] input {
-    background-color: #132c22 !important;
+[data-testid="stTextInput"] input,
+div[data-baseweb="select"] span {
+    background-color: #132C22 !important;
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
     caret-color: #4ADE80 !important;
@@ -403,6 +454,7 @@ div[data-testid="stMetricValue"], div[data-testid="stMetricLabel"] {
     color: #B7C9C0 !important;
     -webkit-text-fill-color: #B7C9C0 !important;
 }
+
 .sl-panel {
     border: 1px solid rgba(212, 155, 39, 0.35);
     border-radius: 18px;
