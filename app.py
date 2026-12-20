@@ -1,6 +1,7 @@
 """Smart Livestock AI — multilingual Streamlit app (Secrets-only API key)."""
 from pathlib import Path
 import os
+import json
 import base64
 import io
 import streamlit as st
@@ -14,6 +15,7 @@ BASE = Path(__file__).resolve().parent
 LOGO = BASE / "assets" / "logo.png"
 VIDEO_DIR = BASE / "assets" / "videos"
 VIDEO_DIR.mkdir(parents=True, exist_ok=True)
+PROFILES_FILE = BASE / "assets" / "animal_profiles.json"
 
 TEXT_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 VISION_MODEL = os.getenv("GROQ_VISION_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct")
@@ -25,6 +27,7 @@ T = {
         "home": "Home",
         "tips": "Tips & Videos",
         "assistant": "AI Assistant",
+        "profile": "Animal Profile",
         "quiz": "Quiz",
         "team": "Developers",
         "welcome": "Welcome to Smart Livestock AI",
@@ -79,6 +82,19 @@ T = {
         "photo_status": "Photo guidance",
         "photo_missing": "Image guidance is unavailable. Describe what you observe in the text assistant and consult a veterinarian.",
         "photo_disclaimer": "Photo observations are preliminary and may be inaccurate. They cannot confirm disease or replace an in-person veterinary examination.",
+        "profile_title": "Animal Profile",
+        "profile_help": "Add and manage individual livestock profiles for quick reference.",
+        "animal_name": "Animal Name / Tag ID",
+        "animal_species": "Species",
+        "animal_age": "Age",
+        "animal_weight": "Weight (kg)",
+        "animal_notes": "Health / Vaccination Notes",
+        "save_profile": "Save Animal Profile",
+        "profile_saved": "Animal profile saved.",
+        "profile_missing": "Please enter at least an Animal Name or Tag ID.",
+        "saved_profiles": "Saved Profiles",
+        "no_profiles": "No animal profiles saved yet.",
+        "delete_profile": "Delete",
         "quiz_title": "Livestock health & biosecurity quiz",
         "quiz_help": "Choose one answer for each question, then submit your quiz.",
         "submit": "Submit Quiz",
@@ -105,6 +121,7 @@ T = {
         "home": "صفحۂ اول",
         "tips": "احتیاطی تدابیر اور ویڈیوز",
         "assistant": "مصنوعی ذہانت معاون",
+        "profile": "جانور کی پروفائل",
         "quiz": "سوالات",
         "team": "ترقیاتی ٹیم",
         "welcome": "اسمارٹ لائیوسٹاک اے آئی میں خوش آمدید",
@@ -159,6 +176,19 @@ T = {
         "photo_status": "تصویر سے رہنمائی",
         "photo_missing": "تصویر کا تجزیہ فی الحال دستیاب نہیں۔ اپنی مشاہدہ کردہ علامات تحریری معاون کو بتائیں اور ویٹرنری ڈاکٹر سے رابطہ کریں۔",
         "photo_disclaimer": "تصویر سے حاصل ہونے والا مشاہدہ ابتدائی اور غلطی کا امکان رکھنے والا ہے۔ یہ بیماری کی تصدیق یا بالمشافہ معائنے کا متبادل نہیں۔",
+        "profile_title": "جانور کی پروفائل",
+        "profile_help": "جانوروں کی تفصیل اور پروفائل محفوظ کریں۔",
+        "animal_name": "جانور کا نام یا ٹیگ نمبر",
+        "animal_species": "قسم",
+        "animal_age": "عمر",
+        "animal_weight": "وزن (کلوگرام)",
+        "animal_notes": "صحت / ویکسینیشن نوٹس",
+        "save_profile": "پروفائل محفوظ کریں",
+        "profile_saved": "جانور کی پروفائل محفوظ ہوگئی۔",
+        "profile_missing": "براہِ کرم کم از کم جانور کا نام یا ٹیگ نمبر لکھیں۔",
+        "saved_profiles": "محفوظ پروفائلز",
+        "no_profiles": "ابھی کوئی پروفائل محفوظ نہیں ہے۔",
+        "delete_profile": "حذف کریں",
         "quiz_title": "مویشیوں کی صحت اور حفاظتی اصولوں کے سوالات",
         "quiz_help": "ہر سوال کا ایک جواب منتخب کریں، پھر کوئز جمع کروائیں۔",
         "submit": "جوابات جمع کروائیں",
@@ -185,6 +215,7 @@ T = {
         "home": "Home",
         "tips": "Ehtiyati Tadabeer aur Videos",
         "assistant": "AI Madadgar",
+        "profile": "Animal Profile",
         "quiz": "Quiz",
         "team": "Developers",
         "welcome": "Smart Livestock AI mein khush aamdeed",
@@ -239,6 +270,19 @@ T = {
         "photo_status": "Tasveer se rehnumai",
         "photo_missing": "Tasveer ka tajziya filhal dastiyab nahin. Alamat text assistant ko batayein aur veterinary doctor se rabta karein.",
         "photo_disclaimer": "Tasveer ka mushahida ibtidai hai aur ghalat bhi ho sakta hai. Yeh bimari ki tasdeeq ya veterinary muainay ka badal nahin.",
+        "profile_title": "Animal Profile",
+        "profile_help": "Janwaron ki profile add aur save karein.",
+        "animal_name": "Animal Name / Tag ID",
+        "animal_species": "Species",
+        "animal_age": "Age",
+        "animal_weight": "Weight (kg)",
+        "animal_notes": "Health / Vaccination Notes",
+        "save_profile": "Save Animal Profile",
+        "profile_saved": "Animal profile save ho gayi.",
+        "profile_missing": "Kam az kam Animal Name ya Tag ID likhein.",
+        "saved_profiles": "Saved Profiles",
+        "no_profiles": "Abhi koi profile save nahin hai.",
+        "delete_profile": "Delete",
         "quiz_title": "Livestock Sehat aur Biosecurity Quiz",
         "quiz_help": "Har sawal ka aik jawab chunein, phir quiz submit karein.",
         "submit": "Quiz Submit Karein",
@@ -376,6 +420,23 @@ div[data-testid="stMetricValue"], div[data-testid="stMetricLabel"] {
 """,
     unsafe_allow_html=True,
 )
+
+
+def load_profiles():
+    if not PROFILES_FILE.is_file():
+        return []
+    try:
+        data = json.loads(PROFILES_FILE.read_text(encoding="utf-8"))
+        return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+def save_profiles(profiles):
+    try:
+        PROFILES_FILE.write_text(json.dumps(profiles, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
 
 
 def client_or_none():
@@ -546,8 +607,8 @@ with col_logo:
 with col_title:
     st.markdown(f"<div class='sl-hero'><h1>{t['title']}</h1><p>{t['tag']}</p></div>", unsafe_allow_html=True)
 
-tab_home, tab_tips, tab_assistant, tab_quiz, tab_team = st.tabs(
-    [t["home"], t["tips"], t["assistant"], t["quiz"], t["team"]]
+tab_home, tab_tips, tab_assistant, tab_profile, tab_quiz, tab_team = st.tabs(
+    [t["home"], t["tips"], t["assistant"], t["profile"], t["quiz"], t["team"]]
 )
 
 with tab_home:
@@ -631,6 +692,50 @@ with tab_assistant:
                         st.write(result)
                 except Exception:
                     st.warning(t["photo_missing"])
+
+with tab_profile:
+    st.markdown(f"## {t['profile_title']}\n\n{t['profile_help']}")
+    profiles = load_profiles()
+
+    with st.form("animal_profile_form", clear_on_submit=True):
+        c1, c2 = st.columns(2)
+        with c1:
+            name = st.text_input(t["animal_name"])
+            species = st.selectbox(t["animal_species"], ["Cow / Buffalo", "Goat", "Sheep", "Camel", "Poultry", "Other"])
+        with c2:
+            age = st.text_input(t["animal_age"])
+            weight = st.text_input(t["animal_weight"])
+        notes = st.text_area(t["animal_notes"], height=90)
+        submitted = st.form_submit_button(t["save_profile"], type="primary")
+        if submitted:
+            if not name.strip():
+                st.warning(t["profile_missing"])
+            else:
+                profiles.append({
+                    "name": name.strip(),
+                    "species": species,
+                    "age": age.strip(),
+                    "weight": weight.strip(),
+                    "notes": notes.strip(),
+                })
+                save_profiles(profiles)
+                st.success(t["profile_saved"])
+
+    st.markdown(f"### {t['saved_profiles']}")
+    if not profiles:
+        st.info(t["no_profiles"])
+    else:
+        for i, p in enumerate(profiles):
+            st.markdown(
+                f"<div class='sl-panel'><h4>{p.get('name', '')} — {p.get('species', '')}</h4>"
+                f"<p>{t['animal_age']}: {p.get('age', '-') or '-'} | {t['animal_weight']}: {p.get('weight', '-') or '-'}</p>"
+                f"<p>{p.get('notes', '')}</p></div>",
+                unsafe_allow_html=True,
+            )
+            if st.button(t["delete_profile"], key=f"del_profile_{i}"):
+                profiles.pop(i)
+                save_profiles(profiles)
+                st.rerun()
 
 with tab_quiz:
     st.markdown(f"## {t['quiz_title']}\n\n{t['quiz_help']}")
