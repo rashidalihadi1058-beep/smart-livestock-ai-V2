@@ -468,6 +468,24 @@ div[data-baseweb="select"] span {
     padding: 16px 0 6px 0;
     color: #FFFFFF !important;
 }
+div[data-testid="stAlertContainer"],
+div[data-testid="stAlertContainer"] > div,
+div[data-testid="stAlert"],
+div[data-testid="stAlert"] > div,
+div[data-baseweb="notification"],
+div[data-baseweb="notification"] > div {
+    background-color: #14532D !important;
+    background: #14532D !important;
+    color: #DCFCE7 !important;
+    border: 1.5px solid #4ADE80 !important;
+    border-radius: 12px !important;
+}
+div[data-testid="stAlertContainer"] *,
+div[data-testid="stAlert"] *,
+div[data-baseweb="notification"] * {
+    color: #DCFCE7 !important;
+    -webkit-text-fill-color: #DCFCE7 !important;
+}
 </style>
 """,
     unsafe_allow_html=True,
