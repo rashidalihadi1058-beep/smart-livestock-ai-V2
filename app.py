@@ -617,7 +617,7 @@ def photo_answer(uploaded_file, lang):
         r = c.chat.completions.create(
             model=VISION_MODEL,
             temperature=0.2,
-            max_tokens=650,
+          max_tokens=650,
             messages=[
                 {
                     "role": "system",
@@ -628,10 +628,12 @@ def photo_answer(uploaded_file, lang):
                 },
                 {
                     "role": "user",
-                    content": [
+                    "content": [
                         {"type": "text", "text": "Give preliminary observations about this animal photo."},
                         {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + encoded}},
                     ],
+                },
+            ],
                 },
             ],
         )
