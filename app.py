@@ -3,9 +3,6 @@ from pathlib import Path
 import os
 import base64
 import io
-import sys
-import shutil
-import getpass
 import streamlit as st
 
 try:
@@ -299,11 +296,8 @@ TEAM = [
 
 st.set_page_config(page_title="Smart Livestock AI", page_icon="🐄", layout="wide")
 
-import os
-import streamlit as st
 
 def get_groq_api_key() -> str:
-    # 1. Direct top-level secret
     try:
         if "GROQ_API_KEY" in st.secrets:
             val = str(st.secrets["GROQ_API_KEY"]).strip()
@@ -312,7 +306,6 @@ def get_groq_api_key() -> str:
     except Exception:
         pass
 
-    # 2. Fallback if placed under a section like [groq] or [api_keys]
     try:
         for section in ("groq", "api", "keys", "secrets"):
             if section in st.secrets and isinstance(st.secrets[section], dict):
@@ -322,11 +315,11 @@ def get_groq_api_key() -> str:
     except Exception:
         pass
 
-    # 3. Environment variable fallback
     return (os.getenv("GROQ_API_KEY") or "").strip()
 
+
 st.markdown(
-"""
+    """
 <style>
 .stApp {
     background: linear-gradient(180deg, #0B1914 0%, #10241D 100%);
@@ -354,6 +347,18 @@ div[data-testid="stMetricValue"], div[data-testid="stMetricLabel"] {
     border-color: rgba(212, 155, 39, 0.35);
     border-radius: 12px;
 }
+[data-testid="stTextArea"] textarea,
+[data-testid="stTextInput"] input {
+    background-color: #132c22 !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    caret-color: #4ADE80 !important;
+}
+[data-testid="stTextArea"] textarea::placeholder,
+[data-testid="stTextInput"] input::placeholder {
+    color: #B7C9C0 !important;
+    -webkit-text-fill-color: #B7C9C0 !important;
+}
 .sl-panel {
     border: 1px solid rgba(212, 155, 39, 0.35);
     border-radius: 18px;
@@ -369,8 +374,9 @@ div[data-testid="stMetricValue"], div[data-testid="stMetricLabel"] {
 }
 </style>
 """,
-unsafe_allow_html=True,
+    unsafe_allow_html=True,
 )
+
 
 def client_or_none():
     key = get_groq_api_key()
@@ -380,6 +386,7 @@ def client_or_none():
         return Groq(api_key=key)
     except Exception:
         return None
+
 
 def save_uploaded_videos(files):
     if not files:
@@ -400,11 +407,13 @@ def save_uploaded_videos(files):
         saved += 1
     return saved
 
+
 def video_files():
     return sorted([
         p for p in VIDEO_DIR.iterdir()
         if p.is_file() and p.suffix.lower() in {".mp4", ".webm", ".mov", ".mkv", ".avi", ".m4v"}
     ])
+
 
 def answer_text(question, lang):
     t = T[lang]
@@ -439,6 +448,7 @@ def answer_text(question, lang):
     except Exception:
         return t["api_error"]
 
+
 def voice_answer(audio_file, lang):
     t = T[lang]
     if audio_file is None:
@@ -458,6 +468,7 @@ def voice_answer(audio_file, lang):
         return answer_text(words, lang) if words else t["voice_missing"]
     except Exception:
         return t["voice_missing"]
+
 
 def photo_answer(uploaded_file, lang):
     t = T[lang]
@@ -485,9 +496,9 @@ def photo_answer(uploaded_file, lang):
                 {
                     "role": "system",
                     "content": (
-                          "Give cautious educational observations from livestock photos only. "
-                          "Do not diagnose or prescribe medicine. " + instruction
-                      ),
+                        "Give cautious educational observations from livestock photos only. "
+                        "Do not diagnose or prescribe medicine. " + instruction
+                    ),
                 },
                 {
                     "role": "user",
@@ -501,6 +512,8 @@ def photo_answer(uploaded_file, lang):
         return (r.choices[0].message.content or t["photo_missing"]) + "\n\n" + t["photo_disclaimer"]
     except Exception:
         return t["photo_missing"]
+
+
 def score_quiz(answers, lang):
     t = T[lang]
     qs = QUIZ[lang]
@@ -521,6 +534,7 @@ def score_quiz(answers, lang):
             status = "Correct" if is_right else "Incorrect"
         lines.append(f"{i+1}. **{status}** — {letters[q[2]]}. {q[1][q[2]]}")
     return "\n".join(lines)
+
 
 lang = st.radio("🌐", options=list(T.keys()), horizontal=True, index=0)
 t = T.get(lang, T["English"])
@@ -560,6 +574,7 @@ with tab_tips:
         {"English": "Choose video files", "اردو": "ویڈیو فائلیں منتخب کریں", "Roman Urdu": "Video files select karein"}[lang],
         type=["mp4", "webm", "mov", "mkv", "avi", "m4v"],
         accept_multiple_files=True,
+        key="video_uploader",
     )
     if st.button({"English": "Save videos to project", "اردو": "ویڈیوز پراجیکٹ میں محفوظ کریں", "Roman Urdu": "Videos project mein save karein"}[lang]):
         count = save_uploaded_videos(video_files_uploaded)
@@ -575,70 +590,63 @@ with tab_tips:
 with tab_assistant:
     st.markdown(f"## {t['ask_title']}\n\n{t['ask_help']}")
 
-    question = st.text_area(t["question"], placeholder=t["placeholder"], height=120)
-    if st.button(t["ask"], type="primary"):
+    question = st.text_area(t["question"], placeholder=t["placeholder"], height=120, key="question_input")
+    if st.button(t["ask"], type="primary", key="ask_button"):
         st.markdown(f"### {t['answer']}")
         st.write(answer_text(question, lang))
         st.caption(t["disclaimer"])
 
-        with st.expander(t["voice"]):
-            st.write(t["voice_help"])
-            live_audio = st.audio_input(t["audio"])
-            uploaded_audio = st.file_uploader(
-        "Or upload audio file",
-        type=["mp3", "wav", "m4a", "ogg"],
-        key="voice_uploader",
-    )
+    with st.expander(t["voice"]):
+        st.write(t["voice_help"])
+        live_audio = st.audio_input(t["audio"], key="voice_recorder")
+        uploaded_audio = st.file_uploader(
+            "Or upload audio file",
+            type=["mp3", "wav", "m4a", "ogg", "webm"],
+            key="voice_uploader_main",
+        )
         audio_file = live_audio or uploaded_audio
-        if st.button(t["transcribe"]):
+        if st.button(t["transcribe"], key="voice_submit"):
             st.markdown(f"### {t['voice_status']}")
             st.write(voice_answer(audio_file, lang))
 
-with st.expander(t["photo"]):
-    st.write(t["photo_help"])
-    live_photo = st.camera_input(t["photo_input"])
-    uploaded_photo = st.file_uploader(
-        "Or upload photo file",
-        type=["jpg", "jpeg", "png"],
-        key="photo_uploader",
-    )
-    photo_file = live_photo or uploaded_photo
-    if st.button(t["photo_button"]):
-        if photo_file is None:
-            st.warning("Please upload an animal picture.")
-        else:
-            try:
-                result = photo_answer(photo_file, lang)
-                if "model_not_found" in result or "404" in result:
-                    st.warning(t["photo_missing"])
-                else:
-                    st.markdown(f"### {t['photo_status']}")
-                    st.write(result)
-            except Exception:
-                st.warning(t["photo_missing"])
-    with st.expander(t.get("voice", "Voice Question")):
-        recorded_audio = st.audio_input(t.get("voice_input", "Record your question"), key="voice_recorder")
-        uploaded_audio = st.file_uploader(
-            t.get("voice_upload", "Or upload audio file"),
-            type=["wav", "mp3", "m4a", "ogg", "webm"],
-            key="voice_uploader",
+    with st.expander(t["photo"]):
+        st.write(t["photo_help"])
+        live_photo = st.camera_input(t["photo_input"], key="photo_camera")
+        uploaded_photo = st.file_uploader(
+            "Or upload photo file",
+            type=["jpg", "jpeg", "png"],
+            key="photo_uploader_main",
         )
-        audio_file = recorded_audio or uploaded_audio
-        if st.button(t.get("voice_button", "Ask with Voice"), key="voice_submit"):
-            if audio_file is None:
-                st.warning(t.get("no_audio", "Please record or upload audio first."))
+        photo_file = live_photo or uploaded_photo
+        if st.button(t["photo_button"], key="photo_submit"):
+            if photo_file is None:
+                st.warning(t["no_photo"])
             else:
-                st.markdown(f"### {t.get('voice_status', 'Voice Guidance')}")
-                st.write(voice_answer(audio_file, lang))
+                try:
+                    result = photo_answer(photo_file, lang)
+                    if "model_not_found" in result or "404" in result:
+                        st.warning(t["photo_missing"])
+                    else:
+                        st.markdown(f"### {t['photo_status']}")
+                        st.write(result)
+                except Exception:
+                    st.warning(t["photo_missing"])
+
 with tab_quiz:
     st.markdown(f"## {t['quiz_title']}\n\n{t['quiz_help']}")
     quiz_answers = []
     letters = "ABCD"
     for i, (question_text, options, _) in enumerate(QUIZ[lang]):
         choices = [f"{letters[j]}. {opt}" for j, opt in enumerate(options)]
-        selected = st.radio(f"{i+1}. {question_text}", options=list(range(len(choices))), format_func=lambda idx, ch=choices: ch[idx], index=None, key=f"q_{lang}_{i}")
+        selected = st.radio(
+            f"{i+1}. {question_text}",
+            options=list(range(len(choices))),
+            format_func=lambda idx, ch=choices: ch[idx],
+            index=None,
+            key=f"q_{lang}_{i}",
+        )
         quiz_answers.append(selected)
-    if st.button(t["submit"], type="primary"):
+    if st.button(t["submit"], type="primary", key="quiz_submit"):
         st.markdown(f"### {t['score']}")
         st.markdown(score_quiz(quiz_answers, lang))
 
@@ -648,104 +656,9 @@ with tab_team:
         cols = st.columns(3)
         for idx, (name, role) in enumerate(TEAM[start:start+3]):
             with cols[idx]:
-                st.markdown(f"<div class='sl-panel'><h3>{name}</h3><p>{t['lead'] if role == 'lead' else t['member']}</p></div>", unsafe_allow_html=True)
+                st.markdown(
+                    f"<div class='sl-panel'><h3>{name}</h3><p>{t['lead'] if role == 'lead' else t['member']}</p></div>",
+                    unsafe_allow_html=True,
+                )
 
 st.markdown(f"<div class='sl-footer'>{t['footer']}</div>", unsafe_allow_html=True)
-st.markdown(
-    """
-    <style>
-    [data-testid="stFileUploader"] button,
-    [data-testid="stFileUploaderDropzone"] button,
-    [data-testid="stFileUploader"] [data-testid="baseButton-secondary"] {
-        background-color: #1f7a4c !important;
-        color: #ffffff !important;
-        border: 1px solid #2ea063 !important;
-    }
-    [data-testid="stFileUploader"] button:hover,
-    [data-testid="stFileUploaderDropzone"] button:hover,
-    [data-testid="stFileUploader"] [data-testid="baseButton-secondary"]:hover {
-        background-color: #27965d !important;
-        color: #ffffff !important;
-    }
-    div[data-testid="stButton"] > button[kind="secondary"] {
-        background-color: #1f7a4c !important;
-        color: #ffffff !important;
-        border: 1px solid #2ea063 !important;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-from animal_profile import render_animal_profiles
-
-st.divider()
-st.markdown(
-    """
-    <style>
-    [data-testid="stForm"] input,
-    [data-testid="stForm"] textarea,
-    [data-testid="stForm"] [data-baseweb="select"] > div {
-        background-color: #ffffff !important;
-        color: #111111 !important;
-        -webkit-text-fill-color: #111111 !important;
-    }
-    [data-testid="stForm"] input::placeholder,
-    [data-testid="stForm"] textarea::placeholder {
-        color: #555555 !important;
-        opacity: 1 !important;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-st.markdown(
-    """
-    <style>
-    [data-testid="stFormSubmitButton"] > button,
-    [data-testid="stDownloadButton"] > button,
-    [data-testid="stBaseButton-secondary"],
-    .stButton > button {
-        background-color: #1f7a4c !important;
-        color: #ffffff !important;
-        border: 1px solid #2ea063 !important;
-    }
-    [data-testid="stFormSubmitButton"] > button *,
-    [data-testid="stDownloadButton"] > button *,
-    [data-testid="stBaseButton-secondary"] *,
-    .stButton > button * {
-        color: #ffffff !important;
-    }
-    [data-testid="stForm"] [data-testid="stAlert"],
-    [data-testid="stForm"] [data-testid="stAlert"] * {
-        background-color: #fff3cd !important;
-        color: #111111 !important;
-    }
-    div[data-testid="stAlert"],
-    div[data-testid="stAlert"] > div,
-    div[data-testid="stNotification"],
-    .stAlert,
-    .stAlert > div {
-        background-color: #1f7a4c !important;
-        background: #1f7a4c !important;
-        color: #ffffff !important;
-        border-color: #2ea063 !important;
-    }
-    div[data-testid="stAlert"] p,
-    div[data-testid="stAlert"] span,
-    div[data-testid="stAlert"] div,
-    .stAlert p,
-    .stAlert span,
-    .stAlert div {
-        color: #ffffff !important;
-    }
-[data-testid="stTextArea"] textarea {
-    background-color: #ffffff !important;
-    color: #000000 !important;
-    -webkit-text-fill-color: #000000 !important;
-    caret-color: #000000 !important;
-}
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-render_animal_profiles()
