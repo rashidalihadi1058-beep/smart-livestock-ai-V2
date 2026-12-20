@@ -376,6 +376,19 @@ div[data-testid="stMetricValue"], div[data-testid="stMetricLabel"] {
     color: #FFFFFF !important;
 }
 
+/* Alerts / info / warning / success bars (fixes white bar under Saved Profiles) */
+div[data-testid="stAlert"],
+div[data-testid="stAlert"] > div,
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] span,
+div[data-testid="stNotification"],
+div[data-testid="stNotification"] * {
+    background-color: #132C22 !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border-color: rgba(74, 222, 128, 0.55) !important;
+}
+
 /* All standard, form submit & download buttons */
 .stButton > button,
 .stDownloadButton > button,
@@ -615,7 +628,7 @@ def photo_answer(uploaded_file, lang):
                 },
                 {
                     "role": "user",
-                    "content": [
+                    content": [
                         {"type": "text", "text": "Give preliminary observations about this animal photo."},
                         {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + encoded}},
                     ],
@@ -712,11 +725,15 @@ with tab_assistant:
     with st.expander(t["voice"]):
         st.write(t["voice_help"])
         live_audio = st.audio_input(t["audio"], key="voice_recorder")
-        uploaded_audio = st.file_uploader(
-            "Or upload audio file",
-            type=["mp3", "wav", "m4a", "ogg", "webm"],
-            key="voice_uploader_main",
-        )
+        uploaded_audio = None
+        try:
+            uploaded_audio = st.file_uploader(
+                "Or upload audio file",
+                type=["mp3", "wav", "m4a", "ogg", "webm"],
+                key="voice_uploader_main",
+            )
+        except Exception:
+            st.warning(t["voice_missing"])
         audio_file = live_audio or uploaded_audio
         if st.button(t["transcribe"], key="voice_submit"):
             st.markdown(f"### {t['voice_status']}")
@@ -725,11 +742,15 @@ with tab_assistant:
     with st.expander(t["photo"]):
         st.write(t["photo_help"])
         live_photo = st.camera_input(t["photo_input"], key="photo_camera")
-        uploaded_photo = st.file_uploader(
-            "Or upload photo file",
-            type=["jpg", "jpeg", "png"],
-            key="photo_uploader_main",
-        )
+        uploaded_photo = None
+        try:
+            uploaded_photo = st.file_uploader(
+                "Or upload photo file",
+                type=["jpg", "jpeg", "png"],
+                key="photo_uploader_main",
+            )
+        except Exception:
+            st.warning(t["photo_missing"])
         photo_file = live_photo or uploaded_photo
         if st.button(t["photo_button"], key="photo_submit"):
             if photo_file is None:
