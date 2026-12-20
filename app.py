@@ -738,6 +738,14 @@ st.markdown(
     .stAlert div {
         color: #ffffff !important;
     }
+    input, textarea,
+div[data-testid="stTextInput"] input,
+div[data-testid="stTextArea"] textarea {
+    color: #111827 !important;
+    background-color: #ffffff !important;
+    -webkit-text-fill-color: #111827 !important;
+    caret-color: #111827 !important;
+}
     </style>
     """,
     unsafe_allow_html=True,
